@@ -5,7 +5,7 @@ window.SITE = {
   repo: "https://github.com/DhyeyPatel7120/been-there-passed-that",
   // Visitor counting with GoatCounter (free, no cookies). Put your site code here, e.g. "beentherepassedthat".
   // Leave empty to turn counting off.
-  goatcounter: ""
+  goatcounter: "dhyey"
 };
 
 (function () {
