@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study for any certification with Claude · CCAR-F Study Kit</title>
+<meta name="description" content="The step-by-step method and copy-paste prompts for using Claude as a personal tutor for any certification exam: plan, teach, quiz, reteach, revise.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="brand" href="index.html">CCAR-F <span>Study Kit</span></a>
+<a class="nav" href="revision.html">Revision guide</a>
+<a class="nav" href="practice.html">Practice &amp; mock exam</a>
+<a class="nav on" href="method.html">Study with Claude</a>
+</div></header>
+
+<div class="page">
+<h1>Use Claude as your tutor for any certification</h1>
+<p class="sub" style="font-size:18px">This whole site came out of a few study sessions with Claude. The method below is what made it work, and it isn't specific to CCAR-F. Swap in your own exam (AWS, Azure, Kubernetes, security, finance, anything with a published exam guide) and the same prompts apply.</p>
+
+<div class="box win"><b>Why it works:</b> you don't read passively. Claude teaches one domain, tests you with exam-style questions, and only moves on when you score 8/10. Anything you miss is retaught and retested, and written into notes, so your revision focuses on your own weak spots.</div>
+
+<h2>What you need</h2>
+<ul>
+<li><b>The official exam guide</b> for your certification: the list of domains, their weights and the task statements. This is the backbone of everything. Download it, or paste its link.</li>
+<li><b>Claude</b>, either:
+  <ul>
+  <li><b>Claude Code</b> (desktop app or terminal) in an empty folder, e.g. <code>AWS-SAA-Prep/</code>. Claude writes your notes and progress tracker as real files, and in the desktop app it can show quiz questions as clickable buttons. This is what we used.</li>
+  <li><b>A Claude.ai Project</b>: upload the exam guide to the project's knowledge, and ask for notes as documents you keep.</li>
+  </ul></li>
+<li><b>Your exam date.</b> Telling Claude the date lets it build a realistic schedule, and squeeze it if you fall behind.</li>
+</ul>
+
+<h2>The method, step by step</h2>
+<ol class="steps">
+<li><b>Revision guide first.</b> Ask for a single page that covers every domain with its traps, so you see the whole exam before going deep. <a href="revision.html">Ours is here</a>.</li>
+<li><b>A plan by weight.</b> More days for bigger domains. A tracker file (<code>PROGRESS.md</code>) records each domain's date, notes and quiz scores.</li>
+<li><b>Teach one domain.</b> Claude explains each task statement with examples, the common wrong answers, and memory aids, and writes it into a notes file as it goes.</li>
+<li><b>Quiz: 10 exam-level questions.</b> Scenario-based, single-select, like the real exam. Answer by clicking (or typing “1B 2C 3A…”).</li>
+<li><b>The 8/10 rule.</b> 8 or more: move on. Below 8: Claude reteaches only what you missed, then sets a <i>new</i> 10-question quiz. Repeat until you pass.</li>
+<li><b>Weak spots go into the notes.</b> Every miss is recorded: what you picked, the right answer, and the lesson in one line. These become your most valuable revision.</li>
+<li><b>“Exam answer vs today” table.</b> Exam guides lag behind products. Ask Claude what has changed since the guide was written, and always answer the guide's version.</li>
+<li><b>Final one-page revision and a mock exam</b> the day before: everything condensed, plus your weak spots, plus a timed full-length practice exam.</li>
+</ol>
+
+<h2>Copy-paste prompts</h2>
+<p class="sub">Replace the parts in [brackets]. Send them one at a time, in order.</p>
+
+<h3>1. Kick-off</h3>
+<div class="prompt"><button>Copy</button><pre>I'm preparing for the [CERTIFICATION NAME] exam on [DATE]. Here is the official exam guide: [LINK, or paste/attach it].
+
+Be my tutor until the exam. First:
+1. Summarise the exam: number of questions, time, pass mark, and each domain with its weight and task statements.
+2. Make a day-by-day plan up to the exam date, giving more time to heavier domains and leaving the last day for a mock exam and weak spots.
+3. Create a PROGRESS.md tracker (domain, planned date, notes link, quiz scores, status) and a notes/ folder.
+
+Base everything on the official exam guide. Where you're unsure or the product has changed since the guide, say so.</pre></div>
+
+<h3>2. One-page revision guide with traps</h3>
+<div class="prompt"><button>Copy</button><pre>Create one revision file that covers every domain of the exam guide. For each task statement give: the key rule, a short example, and the tempting wrong answers (traps) with why they're wrong.
+Also add: the golden rules that answer most questions, a "keyword in the question → likely answer" table, and a table of where the current product differs from the exam guide's version.</pre></div>
+
+<h3>3. The teach → quiz → reteach loop (the core)</h3>
+<div class="prompt"><button>Copy</button><pre>Teach me Domain [N] now. Cover every task statement with examples, memory aids and the common wrong answers. Write it into notes/Domain-[N].md as you go.
+
+Then quiz me:
+- 10 questions at real exam level: scenario-based, single-select, 4 options, plausible distractors. Don't make the right answer the longest one.
+- Show them as clickable multiple choice if you can; otherwise number them and I'll reply like "1B 2C 3A…".
+- Don't reveal answers until I've answered all 10.
+
+Grading rule: I need 8/10 to pass.
+- If I pass: explain each question I missed, add my mistakes to a "My weak spots" section in the notes, update PROGRESS.md, and ask if I'm ready for the next domain.
+- If I score below 8: reteach only the topics I missed, record them in "My weak spots", then give me a NEW 10-question quiz on this domain. Repeat until I pass.</pre></div>
+
+<h3>4. When the product has moved on</h3>
+<div class="prompt"><button>Copy</button><pre>Which details in the exam guide are out of date compared with the current product (renamed features, changed defaults, new options)? Make a table: topic | answer the exam expects | what's true today. I'll answer the exam's version on the day.</pre></div>
+
+<h3>5. Short on time</h3>
+<div class="prompt"><button>Copy</button><pre>My exam is in [N] days and I still have domains [X, Y] left. Compress the plan: for each remaining domain give me a short lesson, then a 5-question check instead of 10. Keep the 8/10 rule for the final mock exam.</pre></div>
+
+<h3>6. Final revision and mock exam</h3>
+<div class="prompt"><button>Copy</button><pre>Build my final revision document: everything from the notes condensed onto one page, the golden rules, the keyword → answer table, the exam-vs-today table, all my weak spots with the lesson for each, and a "last 10 minutes before the exam" checklist.
+
+Then give me a full mock exam: [60] questions weighted by domain like the real exam, single-select, explanations only at the end, with my score per domain.</pre></div>
+
+<h3>7. Turn it into practice you can repeat</h3>
+<div class="prompt"><button>Copy</button><pre>Write a question bank for this exam: about 20 original questions per domain, scenario-based and single-select, each with the correct answer and a 2–3 sentence explanation of why it's right and why the tempting alternatives are wrong. Mix up the position and length of the correct answer. Then build a simple HTML page that quizzes me from the bank, with a timed mock-exam mode and a "retry my mistakes" mode.</pre></div>
+
+<h2>Tips that made a difference</h2>
+<ul>
+<li><b>Say how you want to learn.</b> “Make it multiple choice, I don't want to type”, “single-select only”, “shorter explanations”: Claude adapts the format to you.</li>
+<li><b>Keep everything in one folder or project.</b> Notes, the tracker and weak spots build up across days, so each new session can pick up where you left off (“Read PROGRESS.md and continue”).</li>
+<li><b>Ask “why is my answer wrong?”</b>, not just “what's right?”. The traps are what the exam tests.</li>
+<li><b>Ask follow-ups mid-plan</b> (“what about <code>.mcp.json</code>?”). Claude adds the answer to the right notes file so it's there at revision time.</li>
+<li><b>Check against the source.</b> Claude can make mistakes. When something matters, ask it to point to the exam guide or official docs.</li>
+<li><b>Don't use leaked “exam dumps”.</b> Studying from real exam questions breaks candidate agreements and can get a certification revoked. Original practice questions built from the exam guide are the honest route, and they worked.</li>
+</ul>
+
+<div class="box tip"><b>Want to see the result?</b> This site is exactly what the method produces: the <a href="revision.html">revision guide</a> came from step 2 and 6, the <a href="practice.html">practice questions and mock exam</a> from step 7.</div>
+
+<p class="foot">Unofficial study material, not affiliated with or endorsed by Anthropic. Results vary: the scores mentioned on the home page are two people's results, not a guarantee.</p>
+</div>
+<script>
+document.querySelectorAll('.prompt button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.parentNode.querySelector('pre').innerText;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){b.textContent='Select & copy';});
+  });
+});
+</script>
+</body>
+</html>
