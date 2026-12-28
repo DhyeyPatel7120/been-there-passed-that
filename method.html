@@ -1,23 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Study for any certification with Claude · CCAR-F Study Kit</title>
+<title>How to study for any certification with Claude · Been There, Passed That</title>
 <meta name="description" content="The step-by-step method and copy-paste prompts for using Claude as a personal tutor for any certification exam: plan, teach, quiz, reteach, revise.">
-<link rel="stylesheet" href="assets/style.css">
+<meta name="theme-color" content="#17171a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='5' fill='%2317171a'/><path d='M18 7.5 10 15.5l-4-4' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<script>(function(){var t=localStorage.getItem('btpt-theme')||'auto';document.documentElement.setAttribute('data-theme',t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t)})()</script>
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-<header class="top"><div class="in">
-<a class="brand" href="index.html">CCAR-F <span>Study Kit</span></a>
-<a class="nav" href="revision.html">Revision guide</a>
-<a class="nav" href="practice.html">Practice &amp; mock exam</a>
-<a class="nav on" href="method.html">Study with Claude</a>
-</div></header>
-
+<body data-root="" data-page="method">
+<header id="hdr"></header>
 <div class="page">
-<h1>Use Claude as your tutor for any certification</h1>
-<p class="sub" style="font-size:18px">This whole site came out of a few study sessions with Claude. The method below is what made it work, and it isn't specific to CCAR-F. Swap in your own exam (AWS, Azure, Kubernetes, security, finance, anything with a published exam guide) and the same prompts apply.</p>
+<span class="eyebrow">The method</span>
+<h1>We didn't study harder. We made Claude quiz us until we stopped being wrong.</h1>
+<p class="lead">Everything on this site came out of a few study sessions with Claude. The method below is what made it work, and it isn't specific to CCAR-F. Swap in your own exam (AWS, Azure, Kubernetes, security, finance, anything with a published exam guide) and the same prompts apply.</p>
 
 <div class="box win"><b>Why it works:</b> you don't read passively. Claude teaches one domain, tests you with exam-style questions, and only moves on when you score 8/10. Anything you miss is retaught and retested, and written into notes, so your revision focuses on your own weak spots.</div>
 
@@ -34,7 +32,7 @@
 
 <h2>The method, step by step</h2>
 <ol class="steps">
-<li><b>Revision guide first.</b> Ask for a single page that covers every domain with its traps, so you see the whole exam before going deep. <a href="revision.html">Ours is here</a>.</li>
+<li><b>Revision guide first.</b> Ask for a single page that covers every domain with its traps, so you see the whole exam before going deep. <a href="certs/ccarf/notes.html">Ours is here</a>.</li>
 <li><b>A plan by weight.</b> More days for bigger domains. A tracker file (<code>PROGRESS.md</code>) records each domain's date, notes and quiz scores.</li>
 <li><b>Teach one domain.</b> Claude explains each task statement with examples, the common wrong answers, and memory aids, and writes it into a notes file as it goes.</li>
 <li><b>Quiz: 10 exam-level questions.</b> Scenario-based, single-select, like the real exam. Answer by clicking (or typing “1B 2C 3A…”).</li>
@@ -97,17 +95,9 @@ Then give me a full mock exam: [60] questions weighted by domain like the real e
 <li><b>Don't use leaked “exam dumps”.</b> Studying from real exam questions breaks candidate agreements and can get a certification revoked. Original practice questions built from the exam guide are the honest route, and they worked.</li>
 </ul>
 
-<div class="box tip"><b>Want to see the result?</b> This site is exactly what the method produces: the <a href="revision.html">revision guide</a> came from step 2 and 6, the <a href="practice.html">practice questions and mock exam</a> from step 7.</div>
-
-<p class="foot">Unofficial study material, not affiliated with or endorsed by Anthropic. Results vary: the scores mentioned on the home page are two people's results, not a guarantee.</p>
+<div class="box tip"><b>Want to see the result?</b> The CCAR-F section is exactly what the method produces: the <a href="certs/ccarf/notes.html">notes</a> came from step 2 and 6, the <a href="certs/ccarf/practice.html">practice questions and mock exam</a> from step 7.</div>
 </div>
-<script>
-document.querySelectorAll('.prompt button').forEach(function(b){
-  b.addEventListener('click',function(){
-    var t=b.parentNode.querySelector('pre').innerText;
-    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){b.textContent='Select & copy';});
-  });
-});
-</script>
+<footer id="ftr"></footer>
+<script src="assets/site.js"></script>
 </body>
 </html>

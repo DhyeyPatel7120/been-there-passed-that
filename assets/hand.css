@@ -1,0 +1,59 @@
+/* Handwritten notebook mode for the notes page: html.hand .notes */
+html.hand .notes{
+  --paper:#fdfbf4;--rule:#c9dcef;--margin:#f19a9a;--pen:#1f2a5a;--pencil:#4b4f5c;--marker:#d2362b;
+  --hand:"Kalam","Segoe Print","Bradley Hand","Comic Sans MS",cursive;
+  --hand2:"Caveat","Segoe Print","Bradley Hand",cursive;
+  position:relative;background-color:var(--paper);
+  background-image:linear-gradient(90deg,transparent 58px,var(--margin) 58px,var(--margin) 60px,transparent 60px),
+                   repeating-linear-gradient(180deg,transparent 0,transparent 31px,var(--rule) 31px,var(--rule) 32px);
+  background-attachment:local;
+  color:var(--pen);font-family:var(--hand);font-size:19px;line-height:32px;
+  padding:40px 34px 80px 84px;border-radius:6px;
+  box-shadow:0 1px 1px rgba(0,0,0,.06),0 20px 50px -20px rgba(0,0,0,.35);
+  margin-top:26px;
+}
+/* punched holes */
+html.hand .notes::before{content:"";position:absolute;left:20px;top:40px;bottom:40px;width:18px;
+  background:radial-gradient(circle at 9px 9px,var(--bg) 7px,rgba(0,0,0,.12) 8px,transparent 9px) 0 0/18px 220px repeat-y}
+:root[data-theme="dark"].hand .notes{--paper:#22201c;--rule:#33404f;--margin:#7a3a3a;--pen:#dfe4ff;--pencil:#b9bccb;--marker:#ff8a7a}
+html.hand .notes h1,html.hand .notes h2,html.hand .notes h3{font-family:var(--hand2);letter-spacing:0;line-height:1.1}
+html.hand .notes h1{font-size:54px;color:var(--marker);transform:rotate(-1.5deg);margin:0 0 10px;display:inline-block}
+html.hand .notes h1::after{content:"";display:block;height:10px;margin-top:2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 60 2, 120 11, 180 5 S 270 9, 298 4' stroke='%23d2362b' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+html.hand .notes h2{font-size:40px;color:var(--pen);border-top:0;padding-top:12px;margin-top:44px;position:relative}
+html.hand .notes h2::before{content:"";display:inline-block;width:18px;height:18px;margin-right:10px;border:2.5px solid var(--marker);border-radius:50% 45% 55% 40%;vertical-align:middle}
+html.hand .notes h3{font-size:30px;color:var(--marker);margin-top:28px}
+html.hand .notes .sub,html.hand .notes p.sub{color:var(--pencil)}
+html.hand .notes b,html.hand .notes strong{font-weight:700;background:linear-gradient(100deg,transparent 2%,rgba(255,228,92,.85) 4%,rgba(255,228,92,.7) 96%,transparent 98%);padding:0 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+:root[data-theme="dark"].hand .notes b{background:linear-gradient(100deg,transparent 2%,rgba(255,228,92,.35) 4%,rgba(255,228,92,.28) 96%,transparent 98%)}
+html.hand .notes code,html.hand .notes pre{font-family:var(--hand);background:transparent;color:var(--marker);font-size:.95em}
+html.hand .notes code{border-bottom:2px dotted currentColor;border-radius:0;padding:0 2px}
+html.hand .notes pre{border:2px dashed var(--pencil);border-radius:14px 4px 18px 6px;line-height:32px;padding:4px 16px;white-space:pre-wrap}
+html.hand .notes pre code{border:0}
+/* sketchy tables */
+html.hand .notes table{background:transparent;box-shadow:none;border-radius:0;font-size:18px;border:2px solid var(--pen);border-radius:255px 12px 225px 12px/12px 225px 12px 255px;overflow:hidden;line-height:1.5}
+html.hand .notes th,html.hand .notes td{border-bottom:1.5px solid color-mix(in srgb,var(--pen) 45%,transparent);border-right:1.5px solid color-mix(in srgb,var(--pen) 25%,transparent)}
+html.hand .notes th{background:transparent;color:var(--marker);font-family:var(--hand2);font-size:24px}
+/* boxes become sticky notes / doodles */
+html.hand .notes .box{font-size:18.5px;line-height:1.55;border:0;position:relative;border-radius:3px 3px 16px 3px;box-shadow:0 10px 18px -10px rgba(0,0,0,.4);transform:rotate(-.6deg);margin:20px 4px}
+html.hand .notes .box:nth-of-type(even){transform:rotate(.7deg)}
+html.hand .notes .box::before{content:"";position:absolute;top:-11px;left:30px;width:80px;height:22px;background:rgba(255,255,255,.5);border:1px solid rgba(0,0,0,.06);transform:rotate(-5deg)}
+html.hand .notes .trap{background:#ffd0d6;color:#3d1a1d}
+html.hand .notes .win{background:#d7f5c9;color:#183a12}
+html.hand .notes .tip{background:#fff3a3;color:#3a3210}
+html.hand .notes .box b{background:none;padding:0}
+html.hand .notes .box>b:first-child{font-family:var(--hand2);font-size:26px;color:inherit;text-decoration:underline wavy rgba(0,0,0,.35);text-underline-offset:5px}
+html.hand .notes .pill{background:transparent;color:var(--marker);border:2px solid var(--marker);border-radius:50% 40% 55% 45%/50% 55% 45% 50%;font-family:var(--hand2);font-size:20px;padding:0 10px}
+html.hand .notes .grid .stat{background:transparent;border:2px solid var(--pen);border-radius:12px 40px 10px 30px/30px 10px 40px 12px;transform:rotate(-1deg)}
+html.hand .notes .grid .stat:nth-child(even){transform:rotate(1.2deg)}
+html.hand .notes .stat b{font-family:var(--hand2);font-size:40px;color:var(--marker)}
+html.hand .notes ol.rules li::marker,html.hand .notes ol li::marker{color:var(--marker);font-family:var(--hand2);font-size:24px}
+html.hand .notes ul{list-style:none;padding-left:26px}
+html.hand .notes ul>li{position:relative}
+html.hand .notes ul>li::before{content:"→";position:absolute;left:-24px;color:var(--marker)}
+html.hand .notes a{color:var(--marker)}
+html.hand .notes .foot{font-size:16px;color:var(--pencil)}
+/* a little "written" entrance when switching */
+html.hand .notes.inking{animation:ink .6s ease-out}
+@keyframes ink{from{opacity:.2;filter:blur(2px)}to{opacity:1;filter:none}}
+@media (max-width:700px){html.hand .notes{padding:26px 16px 60px 40px;font-size:18px;background-image:linear-gradient(90deg,transparent 30px,var(--margin) 30px,var(--margin) 31px,transparent 31px),repeating-linear-gradient(180deg,transparent 0,transparent 31px,var(--rule) 31px,var(--rule) 32px)}html.hand .notes::before{display:none}html.hand .notes table{font-size:16px}}
+@media print{html.hand .notes{box-shadow:none}}

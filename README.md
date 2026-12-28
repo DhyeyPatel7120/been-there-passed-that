@@ -1,15 +1,49 @@
-# CCAR-F Study Kit
+# Been There, Passed That
 
-A free, no-login static site for the Claude Certified Architect – Foundations (CCAR-F) exam:
+Free, no-login certification notes from people who already sat the exam: notes (clean or handwritten), practice questions, a timed mock exam and flashcards.
 
-- `index.html`: home page and how to use the site
-- `revision.html`: one-page revision guide for all 5 domains
-- `practice.html`: practice by domain, timed 60-question mock exam, retry-mistakes mode
-- `method.html`: how to use Claude to study for any certification, with copy-paste prompts
-- `assets/questions-1.js`, `assets/questions-2.js`: the question bank (option 0 is the correct one; the quiz shuffles options)
+Plain HTML, CSS and JavaScript. No build step, no backend. Practice progress is stored in each visitor's browser (localStorage).
 
-Plain HTML, CSS and JavaScript. No build step, no backend. Progress is stored in the visitor's browser (localStorage).
+## Structure
 
-Run locally: `python3 -m http.server 8765 --directory .` and open http://127.0.0.1:8765
+```
+index.html            home page (lists certifications from assets/certs.js)
+method.html           how to study for any certification with Claude
+404.html
+assets/
+  site.css            design system
+  hand.css            handwritten notebook mode for notes pages
+  site.js             site name, header/footer, icons, theme, visitor counter config
+  certs.js            registry of certifications shown on the home page
+  quiz.js             practice + mock exam engine (any certification)
+  flashcards.js       flashcards engine (any certification)
+  notes.js            clean/handwritten switch, reading progress
+certs/<id>/
+  index.html          overview
+  notes.html          the notes
+  practice.html       practice + mock exam
+  flashcards.html     flashcards
+  data/cert.js        exam config: domains, weights, mock mix, pass mark
+  data/questions-*.js question bank (option 0 is correct; the quiz shuffles)
+  data/flashcards.js  flashcard deck
+```
 
-Unofficial study material, not affiliated with or endorsed by Anthropic.
+## Adding a certification
+
+1. Copy `certs/ccarf/` to `certs/<new-id>/`.
+2. Edit `data/cert.js` (id, code, name, domains, weights, `mockMix`, pass mark).
+3. Replace `data/questions-*.js` and `data/flashcards.js` with the new content, and the body of `notes.html`.
+4. Update the titles and descriptions in the four HTML files.
+5. Add an entry to `assets/certs.js`. It appears on the home page automatically.
+
+## Visitor counter
+
+Set `goatcounter` in `assets/site.js` to your GoatCounter site code. In GoatCounter settings, enable "Allow adding visitor counts on your website" to show the public count in the footer. GoatCounter uses no cookies.
+
+## Run locally
+
+```
+python3 -m http.server 8765 --directory .
+```
+
+Unofficial study material, not affiliated with or endorsed by any exam provider.

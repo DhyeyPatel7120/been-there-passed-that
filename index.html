@@ -1,72 +1,99 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CCAR-F Study Kit · free revision guide, practice questions and mock exam</title>
-<meta name="description" content="Free, no-login study kit for the Claude Certified Architect – Foundations (CCAR-F) exam: one-page revision guide, 99 practice questions with explanations, a timed mock exam, and the method for studying any certification with Claude. Unofficial.">
-<link rel="stylesheet" href="assets/style.css">
+<title>Been There, Passed That · free exam notes from people who already passed</title>
+<meta name="description" content="Free, no-login certification notes, practice questions, mock exams and flashcards, written by people who already sat the exam. Starting with Claude Certified Architect – Foundations (CCAR-F).">
+<meta property="og:title" content="Been There, Passed That">
+<meta property="og:description" content="Exam notes from people who already sat it. Free, no login.">
+<meta name="theme-color" content="#17171a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='5' fill='%2317171a'/><path d='M18 7.5 10 15.5l-4-4' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<script>(function(){var t=localStorage.getItem('btpt-theme')||'auto';document.documentElement.setAttribute('data-theme',t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t)})()</script>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=caveat:600|kalam:400&display=swap">
 </head>
-<body>
-<header class="top"><div class="in">
-<a class="brand" href="index.html">CCAR-F <span>Study Kit</span></a>
-<a class="nav" href="revision.html">Revision guide</a>
-<a class="nav" href="practice.html">Practice &amp; mock exam</a>
-<a class="nav" href="method.html">Study with Claude</a>
-</div></header>
+<body data-root="" data-page="home">
+<header id="hdr"></header>
 
-<div class="page">
 <section class="hero">
-<span class="proof">Two people studied this way: they scored 898 and 940 (pass mark 720)</span>
-<h1>Pass the Claude Certified Architect – Foundations exam</h1>
-<p class="sub" style="font-size:18px">A free study kit for CCAR-F: everything on one revision page, exam-style practice questions with explanations, and a timed mock exam. No sign-up, no login, nothing to install.</p>
-<p><a class="btn" href="practice.html">Start practising</a> &nbsp; <a class="btn ghost" href="revision.html">Read the revision guide</a></p>
+  <div class="in">
+    <div>
+      <span class="eyebrow">Free · No login · Written after the exam</span>
+      <h1>Been there.<br><em>Passed that.</em></h1>
+      <p class="lead">Certification notes from people who already sat the exam and wrote down exactly where the traps were. Read the notes, practise the questions, skip the part where you learn it the hard way.</p>
+      <div class="cta">
+        <a class="btn hot" href="#certs">Choose your exam <span data-icon="arrow"></span></a>
+        <a class="btn ghost" href="method.html">How we studied with Claude</a>
+      </div>
+      <div class="proof"><span><span data-icon="trophy"></span>CCAR-F scores from these notes: <b>898</b> and <b>940</b></span><span>Pass mark <b>720</b></span><span hidden><span data-icon="eye"></span><b data-visits></b> visitors</span></div>
+    </div>
+    <div class="excerpt reveal" aria-label="Sample of the handwritten notes">
+      <p class="t">Things that cost points</p>
+      <p>PreToolUse = <mark>prevent</mark>. PostToolUse = <mark>polish</mark>.</p>
+      <p>Empty result is an answer, not an error.</p>
+      <p>Bigger model or context window? Almost never.</p>
+      <p>Grep = inside files. Glob = file names.</p>
+      <span class="badge">Passed</span>
+    </div>
+  </div>
 </section>
 
-<div class="cards">
-<a class="card" href="revision.html"><b>Revision guide</b><span>All 5 domains on one page: golden rules, keyword → answer table, traps, and where the exam answer differs from today's product.</span></a>
-<a class="card" href="practice.html"><b>Practice questions</b><span>99 original scenario questions, single-select, each with an explanation. Practise one domain at a time.</span></a>
-<a class="card" href="practice.html"><b>Mock exam</b><span>60 questions weighted like the real exam, 120-minute timer, per-domain results and a review of every mistake.</span></a>
-<a class="card" href="method.html"><b>Study with Claude</b><span>The exact method and copy-paste prompts we used. Works for any certification, not just this one.</span></a>
+<div class="page wide">
+  <section id="certs">
+    <span class="eyebrow reveal">Certifications</span>
+    <h2 class="reveal" style="margin-top:6px">Choose your exam</h2>
+    <p class="lead reveal">One exam so far. More once we have passed them ourselves. Each one comes with notes, practice questions, a timed mock exam and flashcards.</p>
+    <div class="cards" id="certGrid"></div>
+  </section>
+
+  <section>
+    <span class="eyebrow reveal">What's different</span>
+    <h2 class="reveal" style="margin-top:6px">Not another study kit</h2>
+    <p class="lead reveal">Study kits try to cover everything. These notes focus on what actually cost us points.</p>
+    <div class="feats reveal">
+      <div class="feat"><div class="ico" data-icon="pen"></div><h3>Clean or handwritten notes</h3><p>Read the notes as a clean document, or switch to notebook mode with highlights and margin notes.</p><span class="aside">Like borrowing notes from the one person who paid attention.</span></div>
+      <div class="feat"><div class="ico" data-icon="trap"></div><h3>Traps, not trivia</h3><p>Every topic lists the tempting wrong answers and why they are wrong.</p><span class="aside">Most exam questions are a trap with good posture.</span></div>
+      <div class="feat"><div class="ico" data-icon="target"></div><h3>The 8/10 rule</h3><p>Practise one domain at a time. Below 8/10, reread and retry only your mistakes.</p></div>
+      <div class="feat"><div class="ico" data-icon="clock"></div><h3>A realistic mock exam</h3><p>Full length, timed, weighted like the real exam, with every mistake explained at the end.</p></div>
+      <div class="feat"><div class="ico" data-icon="cards"></div><h3>Flashcards</h3><p>“The question says X, so pick Y.” Keyword shortcuts and memory aids for short sessions.</p></div>
+      <div class="feat"><div class="ico" data-icon="chat"></div><h3>The method, published</h3><p>How we used Claude as a tutor, with copy-paste prompts that work for any exam.</p></div>
+    </div>
+  </section>
+
+  <section class="figures reveal">
+    <div class="figure"><b data-count="898">898</b><span>first CCAR-F score from these notes</span></div>
+    <div class="figure"><b data-count="940">940</b><span>second one, somewhat smugly</span></div>
+    <div class="figure"><b data-count="99">99</b><span>CCAR-F practice questions, all explained</span></div>
+    <div class="figure"><b>0</b><span>logins, paywalls or email forms</span></div>
+  </section>
+
+  <section>
+    <span class="eyebrow reveal">The plan</span>
+    <h2 class="reveal" style="margin-top:6px">How to use it</h2>
+    <ol class="steps">
+      <li class="reveal"><b>Read the notes once, top to bottom.</b> Don't memorise yet. Get to know the traps.</li>
+      <li class="reveal"><b>Practise one domain at a time.</b> Ten questions, and read every explanation, including the ones you got right.</li>
+      <li class="reveal"><b>8/10 or reread.</b> Below 8, reread that domain and use “Retry my mistakes”.</li>
+      <li class="reveal"><b>Mock exam, then flashcards the night before.</b> Then get some sleep.</li>
+    </ol>
+    <div class="box tip reveal"><b>Exam tomorrow?</b> Read the golden rules and keyword table in the notes, take one mock exam, and go through the flashcards.</div>
+  </section>
 </div>
 
-<h2>How to use this site</h2>
-<ol class="steps">
-<li><b>Read the <a href="revision.html">revision guide</a> once, top to bottom.</b> Don't memorise yet. Pay most attention to the 10 golden rules and the keyword table: they settle about half the questions.</li>
-<li><b>Practise one domain at a time.</b> On the <a href="practice.html">practice page</a>, pick a domain and do 10 questions. Read every explanation, including for the ones you got right.</li>
-<li><b>Use the 8/10 rule.</b> Scored 8 or more? Move to the next domain. Fewer? Re-read that domain in the revision guide, then press <i>Retry my mistakes</i> and try again.</li>
-<li><b>Take the mock exam</b> when every domain shows ✔ ready. Do it in one sitting with the timer, like the real thing.</li>
-<li><b>Fix the weak spots.</b> The results page shows your score per domain and explains every mistake. Revise the domains marked <i>revise</i>, then retry your mistakes.</li>
-<li><b>The night before:</b> read the guide's <a href="revision.html#keywords">keyword table</a>, <a href="revision.html#versions">exam vs today table</a> and <a href="revision.html#last">last 10 minutes</a> list. Sleep.</li>
-</ol>
-
-<div class="box tip"><b>Short on time?</b> With one day left: read the revision guide (1–2 hours), do one 10-question practice round per domain, then the mock exam. With a week: one domain a day, then two days of mock exams and mistake review.</div>
-
-<h2>The exam at a glance</h2>
-<div class="grid">
-<div class="stat"><b>60</b>questions</div>
-<div class="stat"><b>120 min</b>about 2 minutes each</div>
-<div class="stat"><b>720 / 1000</b>scaled pass mark</div>
-<div class="stat"><b>5 domains</b>D1 is the biggest (27%)</div>
-</div>
-<table>
-<tr><th>Domain</th><th>Weight</th><th>≈ Questions</th><th>Practice questions here</th></tr>
-<tr><td>1 Agentic Architecture &amp; Orchestration</td><td>27%</td><td>16</td><td>24</td></tr>
-<tr><td>2 Tool Design &amp; MCP Integration</td><td>18%</td><td>11</td><td>16</td></tr>
-<tr><td>3 Claude Code Configuration &amp; Workflows</td><td>20%</td><td>12</td><td>21</td></tr>
-<tr><td>4 Prompt Engineering &amp; Structured Output</td><td>20%</td><td>12</td><td>20</td></tr>
-<tr><td>5 Context Management &amp; Reliability</td><td>15%</td><td>9</td><td>18</td></tr>
-</table>
-<p class="sub">For a score of about 800, expect to need roughly 47–48 of 60 correct. The real scaling isn't published, so aim for 80% or more in the mock exam.</p>
-
-<h2>Good to know</h2>
-<ul>
-<li><b>No account, no tracking.</b> Your practice progress is saved only in your own browser (local storage). Clearing your browser data, or pressing <i>Reset my progress</i>, removes it.</li>
-<li><b>Answer the exam-guide version.</b> The exam follows exam guide v1.0, and some product details have changed since (for example, the Task tool is now called Agent). The revision guide has a table of these differences.</li>
-<li><b>These are not real exam questions.</b> They are original practice questions written from the public exam guide. Don't look for or share real exam content; it breaks the exam's candidate agreement.</li>
-</ul>
-
-<p class="foot">Unofficial study material, not affiliated with or endorsed by Anthropic. “Claude” is a trademark of Anthropic. Content is based on the public CCAR-F exam guide v1.0 and may be out of date; always check the official exam guide. Found a mistake? Answers were checked carefully, but if something looks wrong, trust the official documentation.</p>
-</div>
+<footer id="ftr"></footer>
+<script src="assets/certs.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var g=document.getElementById('certGrid'), I=BTPT.icon;
+  g.innerHTML=window.CERTS.map(function(c,i){
+    if(c.status!=='live') return '<a class="card cert-card soon reveal" style="--d:'+i+'" href="'+SITE.repo+'/issues/new?title=Please%20add%20a%20certification%3A%20" rel="noopener"><span class="tag soon">Coming later</span><div class="code">'+c.code+'</div><h3>'+c.name+'</h3><p>'+c.blurb+'</p><span class="go">Request a certification '+I('arrow')+'</span></a>';
+    return '<a class="card cert-card reveal" style="--d:'+i+'" href="'+c.path+'"><span class="tag">Available</span><div class="code">'+c.code+'</div><h3>'+c.name+'</h3><p>'+c.blurb+'</p>'+
+      '<div class="meta"><span><b>'+c.questions+'</b> questions</span><span><b>'+c.flashcards+'</b> flashcards</span><span>Scores <b>'+c.scores.join(' · ')+'</b></span></div><span class="go">Open '+c.code+' '+I('arrow')+'</span></a>';
+  }).join('');
+  BTPT.reveal();
+})();
+</script>
 </body>
 </html>
