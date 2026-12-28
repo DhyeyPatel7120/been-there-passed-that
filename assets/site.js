@@ -97,10 +97,11 @@ window.SITE = {
     gc.setAttribute("data-goatcounter", "https://" + SITE.goatcounter + ".goatcounter.com/count");
     document.head.appendChild(gc);
     fetch("https://" + SITE.goatcounter + ".goatcounter.com/counter/TOTAL.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      if (!d || !d.count) return;
+      var c = d && (d.count_unique || d.count); if (!c) return;
+      var label = String(c).replace(/\s/g, "") === "1" ? " visitor" : " visitors";
       var n = document.getElementById("visitsN"), v = document.getElementById("visits");
-      if (n && v) { n.textContent = d.count + " visitors so far"; v.hidden = false; }
-      document.querySelectorAll("[data-visits]").forEach(function (el) { el.textContent = d.count; var h = el.closest("[hidden]"); if (h) h.hidden = false; });
+      if (n && v) { n.textContent = c + label + " so far"; v.hidden = false; }
+      document.querySelectorAll("[data-visits]").forEach(function (el) { el.textContent = c; var h = el.closest("[hidden]"); if (h) { h.hidden = false; var t = h.lastChild; if (t && t.nodeType === 3) t.textContent = label; } });
     }).catch(function () {});
   }
 
